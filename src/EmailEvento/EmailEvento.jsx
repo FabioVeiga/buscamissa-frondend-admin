@@ -1,4 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
+import { useNavigate } from "react-router-dom";
 import {
   Box,
   Button,
@@ -74,6 +75,7 @@ const abrirUrl = (url) => {
 const copiar = (texto) => navigator.clipboard.writeText(texto).catch(() => {});
 
 const EmailEventoPage = () => {
+  const navigate = useNavigate();
   const [dashboard, setDashboard] = useState(null);
   const [dashboardLoading, setDashboardLoading] = useState(true);
 
@@ -173,6 +175,11 @@ const EmailEventoPage = () => {
 
   const isModoEmail = Object.prototype.hasOwnProperty.call(MODOS_EMAIL, modo);
   const isModoSocial = Object.prototype.hasOwnProperty.call(MODOS_SOCIAL, modo);
+
+  const iniciarContatosInstagram = () => {
+    const params = new URLSearchParams(Object.entries(filtrosAplicados).filter(([, valor]) => valor));
+    navigate(`/divulgacao/fila-instagram?${params}`);
+  };
 
   const abrirDialogLote = () => {
     setLoteResultado(null);
@@ -321,6 +328,11 @@ const EmailEventoPage = () => {
         <TableContainer component={Paper} sx={{ p: 2, borderRadius: 2 }}>
           <Box display="flex" justifyContent="space-between" alignItems="center" mb={2}>
             <Typography variant="h6">Divulgação das Igrejas</Typography>
+            {modo === "SemContatoInstagram" && (
+              <Button variant="contained" startIcon={<SendIcon />} onClick={iniciarContatosInstagram}>
+                Iniciar contatos
+              </Button>
+            )}
             {isModoEmail && selecionados.length > 0 && (
               <Button variant="contained" startIcon={<SendIcon />} onClick={abrirDialogLote}>
                 Enviar e-mail em lote ({selecionados.length})

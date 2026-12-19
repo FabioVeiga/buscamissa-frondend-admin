@@ -56,6 +56,7 @@ const pageTitles = {
   "/igrejaNovo": "Nova Igreja",
   "/igrejaEditar": "Editar Igreja",
   "/email-evento": "Divulgação das Igrejas",
+  "/divulgacao/fila-instagram": "Contatos pelo Instagram",
   "/indicadores": "Indicadores",
   "/feature-toggles": "Feature Toggles",
   "/dioceses": "Arquidioceses e Dioceses",

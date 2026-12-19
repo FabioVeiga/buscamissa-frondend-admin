@@ -39,7 +39,7 @@ const IgrejaContatosHistorico = ({ igrejaId, onLoad }) => {
       .then((res) => {
         const lista = res.data?.data || res.data || [];
         setContatos(lista.slice(0, 10));
-        const canaisContatados = new Set(lista.map((c) => c.canal));
+        const canaisContatados = new Set(lista.filter((c) => c.enviado).map((c) => c.canal));
         onLoad?.(lista.length, canaisContatados);
       })
       .catch(() => { setContatos([]); onLoad?.(0, new Set()); })
@@ -71,6 +71,7 @@ const IgrejaContatosHistorico = ({ igrejaId, onLoad }) => {
               <Typography variant="body2" fontWeight={500}>
                 {CANAL_ICONE[c.canal] ?? "📄"}{" "}
                 {CANAL_LABEL[c.canal] ?? "Contato"} de {TIPO_LABEL[c.tipo] ?? c.tipo}
+                {!c.enviado && " (não enviado)"}
               </Typography>
               <Typography variant="caption" color="text.secondary">
                 {formatarData(c.dataEnvio || c.dataCriacao)}
