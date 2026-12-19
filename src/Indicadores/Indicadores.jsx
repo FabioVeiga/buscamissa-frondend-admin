@@ -519,7 +519,13 @@ const Indicadores = () => {
           loading={loading}
         />
 
-        <Tabs value={abaAtiva} onChange={(e, valor) => setAbaAtiva(valor)}>
+        <Tabs
+          value={abaAtiva}
+          onChange={(e, valor) => setAbaAtiva(valor)}
+          variant="scrollable"
+          scrollButtons="auto"
+          allowScrollButtonsMobile
+        >
           <Tab value="geral" label="Visão geral" />
           <Tab value="paginas" label="Páginas do site" />
           <Tab value="igrejas" label="Igrejas" />
