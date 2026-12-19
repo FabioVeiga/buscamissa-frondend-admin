@@ -10,6 +10,7 @@ import SolicitacoesPage from './Solicitacoes';
 import Contribuidores from './Contribuidores';
 import Consentimentos from './Consentimentos';
 import EmailEventoPage from './EmailEvento/EmailEvento';
+import FilaInstagramPage from './EmailEvento/FilaInstagram';
 import Indicadores from './Indicadores/Indicadores';
 import Aprovacoes from './Aprovacoes/Aprovacoes';
 import ReportarProblemaPage from './ReportarProblema/ReportarProblema';
@@ -101,6 +102,14 @@ const App = () => {
                 element={
                     <PrivateRoute isAuthenticated={isAuthenticated} loading={loading}>
                         <EmailEventoPage />
+                    </PrivateRoute>
+                }
+            />
+            <Route
+                path="/divulgacao/fila-instagram"
+                element={
+                    <PrivateRoute isAuthenticated={isAuthenticated} loading={loading}>
+                        <FilaInstagramPage />
                     </PrivateRoute>
                 }
             />
