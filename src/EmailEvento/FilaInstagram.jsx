@@ -145,23 +145,8 @@ const FilaInstagram = () => {
           {!carregando && atual && (
             <Paper sx={{ p: 2, borderRadius: 2 }}>
               <Stack spacing={2}>
-                <Box>
-                  <Typography variant="h6" sx={{ overflowWrap: "anywhere" }}>@{atual.perfil}</Typography>
-                  {atual.igrejas.map((i) => (
-                    <Typography key={i.id} variant="body2" color="text.secondary">
-                      {[i.nome, i.cidade, i.uf?.toUpperCase()].filter(Boolean).join(" · ")}
-                    </Typography>
-                  ))}
-                </Box>
-
-                <TextField
-                  label="Mensagem"
-                  value={mensagem}
-                  multiline
-                  fullWidth
-                  maxRows={14}
-                  slotProps={{ input: { readOnly: true } }}
-                />
+                {/* Botões antes do que muda de altura, para ficarem sempre no mesmo lugar. */}
+                <Typography variant="h6" noWrap title={`@${atual.perfil}`}>@{atual.perfil}</Typography>
 
                 <Stack direction={{ xs: "column", sm: "row" }} spacing={1}>
                   <Button
@@ -201,6 +186,23 @@ const FilaInstagram = () => {
                     Perfil inválido
                   </Button>
                 </Stack>
+
+                <Box>
+                  {atual.igrejas.map((i) => (
+                    <Typography key={i.id} variant="body2" color="text.secondary">
+                      {[i.nome, i.cidade, i.uf?.toUpperCase()].filter(Boolean).join(" · ")}
+                    </Typography>
+                  ))}
+                </Box>
+
+                <TextField
+                  label="Mensagem"
+                  value={mensagem}
+                  multiline
+                  fullWidth
+                  maxRows={14}
+                  slotProps={{ input: { readOnly: true } }}
+                />
               </Stack>
             </Paper>
           )}
