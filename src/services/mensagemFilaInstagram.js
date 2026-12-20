@@ -3,41 +3,53 @@ import { construirLinkIgreja } from "./mensagemDivulgacao";
 // Limite de caracteres de uma mensagem no direct do Instagram.
 export const LIMITE_MENSAGEM = 1000;
 
+// Nome do botão na página pública da igreja; se mudar lá, mude aqui.
+const BOTAO = "Sou da paróquia: quero cuidar desta página";
+
 // Versões curtas e diferentes entre si: textos idênticos em volume são lidos como spam.
+// Todas convidam a própria paróquia a assumir a página (o pedido passa por aprovação).
 const VERSOES = [
   (nome, paginas, plural) => `Olá! Paz e bem! 🙏
 
-Criamos ${plural ? "páginas" : "uma página"} no BuscaMissa com os horários de missa: ${nome}.
-
-Vocês poderiam conferir se está tudo certo? Se algo precisar de ajuste, é só responder por aqui.
+No BuscaMissa, site gratuito de horários de missa, já ${plural ? "existem páginas para" : "existe uma página para"}: ${nome}.
 
 ${paginas}
 
-O BuscaMissa é gratuito e ajuda os fiéis a encontrar missas em todo o Brasil. Deus abençoe!`,
+Queremos convidar vocês a cuidar ${plural ? "delas" : "dela"}. Assim, a própria paróquia atualiza horários, contatos e fotos quando precisar.
 
-  (nome, paginas, plural) => `Paz e bem! Somos do BuscaMissa, um site gratuito que reúne horários de missa de todo o Brasil.
+É só abrir a página e tocar em "${BOTAO}". Confirmamos o pedido e liberamos o acesso, sem custo.
+
+Qualquer dúvida, respondam por aqui. Deus abençoe!`,
+
+  (nome, paginas, plural) => `Paz e bem! Somos do BuscaMissa, um site gratuito que ajuda os fiéis a encontrar missas em todo o Brasil.
 
 ${plural ? "Estas comunidades já estão" : "Esta igreja já está"} por lá: ${nome}.
 
 ${paginas}
 
-Os horários estão atualizados? Se encontrarem algo errado, nos avisem e corrigimos com alegria. 🙏`,
+Ninguém conhece os horários melhor do que vocês! Por isso, a paróquia pode assumir a página e manter tudo em dia. Basta tocar em "${BOTAO}" e aguardar nossa confirmação.
 
-  (nome, paginas, plural) => `Olá, tudo bem? Estamos conferindo os horários de missa publicados no BuscaMissa: ${nome}.
+Se preferirem, mandem as correções por aqui e nós atualizamos. 🙏`,
 
-${plural ? "As páginas são estas" : "A página é esta"}:
+  (nome, paginas, plural) => `Olá, tudo bem? Quem da paróquia cuida da divulgação dos horários de missa?
+
+O BuscaMissa é gratuito e já tem ${plural ? "as páginas" : "a página"}: ${nome}.
 
 ${paginas}
 
-Podem nos dizer se as informações estão corretas? O serviço é gratuito e queremos que os fiéis encontrem sempre o horário certo. Que Deus abençoe a comunidade!`,
+O pároco, a secretaria ou a Pascom podem assumir a gestão e editar as informações diretamente. Na página, toquem em "${BOTAO}". Nossa equipe confirma o pedido e responde por e-mail.
+
+Que Deus abençoe a comunidade!`,
 
   (nome, paginas, plural) => `A paz de Cristo! 🙏
 
-Para ajudar os fiéis a encontrar a missa mais próxima, publicamos no BuscaMissa ${plural ? "as páginas" : "a página"}: ${nome}.
+Muitos fiéis procuram na internet o horário da missa. Para ajudar, publicamos no BuscaMissa: ${nome}.
 
 ${paginas}
 
-Se quiserem corrigir ou completar alguma informação, basta responder esta mensagem. É tudo gratuito. Contem conosco!`,
+Gostaríamos que ${plural ? "essas páginas fossem cuidadas" : "essa página fosse cuidada"} pela própria paróquia, com horários e contatos sempre certos. Para assumir, toquem em "${BOTAO}". É gratuito, e o acesso é liberado após a nossa confirmação.
+
+Contem conosco!`,
 ];
 
 /** A versão depende da igreja, para o texto não mudar se a página recarregar. */
