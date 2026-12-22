@@ -3,14 +3,19 @@ import { useNavigate, useSearchParams } from "react-router-dom";
 import { Alert, Box, Button, Chip, Paper, Snackbar, Stack, TextField, Typography } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import ContentCopyIcon from "@mui/icons-material/ContentCopy";
+import EditIcon from "@mui/icons-material/Edit";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
+import ScheduleIcon from "@mui/icons-material/Schedule";
 import SendIcon from "@mui/icons-material/Send";
 import Menu from "../Components/Menu";
 import PageHeader from "../Components/PageHeader";
 import PageContainer from "../Components/PageContainer";
 import EmptyState from "../Components/EmptyState";
 import LoadingState from "../Components/LoadingState";
+import TotalMissasChip from "../Components/TotalMissasChip";
+import EditarMissasModal from "../Igreja/Components/EditarMissasModal";
 import api from "../services/apiService";
+import { buscarIgrejaCompletaPorId, normalizarIgrejaParaEdicao } from "../services/igrejaHelpers";
 import { gerarMensagemFila, urlDirect, urlPerfil } from "../services/mensagemFilaInstagram";
 
 const LIMITE_DIARIO = 20;
@@ -36,6 +41,8 @@ const FilaInstagram = () => {
   const [salvando, setSalvando] = useState(false);
   const [erro, setErro] = useState("");
   const [aviso, setAviso] = useState("");
+  const [igrejaMissas, setIgrejaMissas] = useState(null);
+  const [abrindoEdicao, setAbrindoEdicao] = useState(false);
 
   const carregar = useCallback(async () => {
     setCarregando(true);
@@ -89,6 +96,19 @@ const FilaInstagram = () => {
       setErro("Não foi possível registrar. O perfil continua na fila; tente de novo.");
     } finally {
       setSalvando(false);
+    }
+  };
+
+  // Ao voltar da edição, a fila recarrega no mesmo perfil (filtros na URL, pulados em sessionStorage).
+  const editarIgreja = async (id) => {
+    setAbrindoEdicao(true);
+    setErro("");
+    try {
+      const igreja = await buscarIgrejaCompletaPorId(id);
+      navigate("/igrejaEditar", { state: { row: normalizarIgrejaParaEdicao(igreja) } });
+    } catch {
+      setErro("Não foi possível abrir a edição da igreja.");
+      setAbrindoEdicao(false);
     }
   };
 
@@ -187,13 +207,22 @@ const FilaInstagram = () => {
                   </Button>
                 </Stack>
 
-                <Box>
+                <Stack spacing={1}>
                   {atual.igrejas.map((i) => (
-                    <Typography key={i.id} variant="body2" color="text.secondary">
-                      {[i.nome, i.cidade, i.uf?.toUpperCase()].filter(Boolean).join(" · ")}
-                    </Typography>
+                    <Box key={i.id} display="flex" flexWrap="wrap" alignItems="center" columnGap={1}>
+                      <Typography variant="body2" color="text.secondary" sx={{ flex: "1 1 240px" }}>
+                        {[i.nome, i.cidade, i.uf?.toUpperCase()].filter(Boolean).join(" · ")}
+                      </Typography>
+                      <TotalMissasChip total={i.totalMissas} />
+                      <Button size="small" startIcon={<ScheduleIcon />} onClick={() => setIgrejaMissas(i)}>
+                        Alterar missas
+                      </Button>
+                      <Button size="small" startIcon={<EditIcon />} disabled={abrindoEdicao} onClick={() => editarIgreja(i.id)}>
+                        Editar igreja
+                      </Button>
+                    </Box>
                   ))}
-                </Box>
+                </Stack>
 
                 <TextField
                   label="Mensagem"
@@ -207,6 +236,23 @@ const FilaInstagram = () => {
             </Paper>
           )}
         </Stack>
+        {igrejaMissas && (
+          <EditarMissasModal
+            igreja={igrejaMissas}
+            onClose={() => setIgrejaMissas(null)}
+            onSalvo={(totalMissas) => {
+              setFila((f) => ({
+                ...f,
+                itens: f.itens.map((item) => ({
+                  ...item,
+                  igrejas: item.igrejas.map((i) => (i.id === igrejaMissas.id ? { ...i, totalMissas } : i)),
+                })),
+              }));
+              setIgrejaMissas(null);
+              setAviso("Missas salvas");
+            }}
+          />
+        )}
         <Snackbar open={!!aviso} autoHideDuration={2000} onClose={() => setAviso("")} message={aviso} />
       </PageContainer>
     </Menu>
