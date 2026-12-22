@@ -587,10 +587,39 @@ const MissaForm = ({ missas = [], setMissas, onError }) => {
                     </Box>
                 )}
 
-                {/* 3. Horários */}
+                {/* 3. Observação */}
                 <Box display="flex" flexDirection="column" gap={0.75}>
                     <Typography variant="subtitle2" fontWeight={600}>
-                        3. Horários
+                        3. Observação <Typography component="span" variant="caption" color="text.secondary">(opcional)</Typography>
+                    </Typography>
+                    <TextField
+                        label="Observação"
+                        value={novaMissa.observacao}
+                        onChange={(e) => handleChange("observacao", e.target.value)}
+                        error={novaMissa.observacao.length > OBSERVACAO_MAX}
+                        helperText={`${novaMissa.observacao.length}/${OBSERVACAO_MAX}`}
+                        fullWidth
+                        multiline
+                        minRows={2}
+                    />
+
+                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                        {OBSERVACOES_ATALHO.map((tag) => (
+                            <Chip
+                                key={tag}
+                                label={tag}
+                                size="small"
+                                variant="outlined"
+                                onClick={() => handleAdicionarTagObservacao(tag)}
+                            />
+                        ))}
+                    </Stack>
+                </Box>
+
+                {/* 4. Horários */}
+                <Box display="flex" flexDirection="column" gap={0.75}>
+                    <Typography variant="subtitle2" fontWeight={600}>
+                        4. Horários
                     </Typography>
                     <Box display="flex" alignItems="center" gap={1} flexWrap="wrap">
                         {novaMissa.horarios.map((horario) => (
@@ -620,7 +649,13 @@ const MissaForm = ({ missas = [], setMissas, onError }) => {
                                 </IconButton>
                             </span>
                         </Tooltip>
+                        <Button variant="contained" color="primary" onClick={handleAddMissa} sx={{ whiteSpace: "nowrap" }}>
+                            {totalMissasNovas > 0 ? `Adicionar ${totalMissasNovas} missa(s)` : "Adicionar missa"}
+                        </Button>
                     </Box>
+                    <Typography variant="body2" color="text.secondary">
+                        {resumoMissas}
+                    </Typography>
                     <Typography variant="caption" color="text.secondary">
                         Digite o horário e tecle Enter para incluir outro. Com o campo vazio, Enter adiciona as missas.
                     </Typography>
@@ -632,45 +667,7 @@ const MissaForm = ({ missas = [], setMissas, onError }) => {
                     </Typography>
                 )}
 
-                {/* 4. Observação */}
-                <Box display="flex" flexDirection="column" gap={0.75}>
-                    <Typography variant="subtitle2" fontWeight={600}>
-                        4. Observação <Typography component="span" variant="caption" color="text.secondary">(opcional)</Typography>
-                    </Typography>
-                    <TextField
-                        label="Observação"
-                        value={novaMissa.observacao}
-                        onChange={(e) => handleChange("observacao", e.target.value)}
-                        error={novaMissa.observacao.length > OBSERVACAO_MAX}
-                        helperText={`${novaMissa.observacao.length}/${OBSERVACAO_MAX}`}
-                        fullWidth
-                        multiline
-                        minRows={2}
-                    />
-
-                    <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
-                        {OBSERVACOES_ATALHO.map((tag) => (
-                            <Chip
-                                key={tag}
-                                label={tag}
-                                size="small"
-                                variant="outlined"
-                                onClick={() => handleAdicionarTagObservacao(tag)}
-                            />
-                        ))}
-                    </Stack>
-                </Box>
-
                 <Divider />
-                <Box display="flex" alignItems="center" justifyContent="space-between" gap={2} flexWrap="wrap">
-                    <Typography variant="body2" color="text.secondary">
-                        {resumoMissas}
-                    </Typography>
-                    <Button variant="contained" color="primary" onClick={handleAddMissa} sx={{ whiteSpace: "nowrap" }}>
-                        {totalMissasNovas > 0 ? `Adicionar ${totalMissasNovas} missa(s)` : "Adicionar missa"}
-                    </Button>
-                </Box>
-
                 <TextField
                     label="Apoio"
                     value={apoio}
