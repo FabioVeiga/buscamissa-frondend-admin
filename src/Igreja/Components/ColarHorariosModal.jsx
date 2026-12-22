@@ -48,7 +48,7 @@ const ColarHorariosModal = ({
         horarios: missas.filter((m) => ehSemanal(m) && m.diaSemana === dia).map((m) => formatarHorario(m.horario)),
     })).filter((l) => l.horarios.length > 0);
 
-    const especiais = missas.filter((m) => m.tipoRecorrencia === TIPO_RECORRENCIA.DataEspecifica);
+    const especiais = missas.filter((m) => !ehSemanal(m));
 
     const handleFechar = () => {
         if (salvando) return;
@@ -80,7 +80,7 @@ const ColarHorariosModal = ({
                         placeholder={EXEMPLO}
                         value={texto}
                         onChange={(e) => setTexto(e.target.value)}
-                        helperText="Um dia (ou intervalo de dias) por linha. Ex.: “Terça a sexta: 19h30”, “Domingo: 8h - 10h - 18h”. Datas: “24/12: 22h - Missa do Galo”."
+                        helperText="Ex.: “Terça a sexta: 19h30”, “Domingo: 8h - 10h - 18h”, ou o dia numa linha e os horários nas seguintes. Mensais: “1ª sexta do mês: 19h”, “Todo dia 13: 19h”. Datas: “24/12: 22h - Missa do Galo”."
                     />
 
                     {texto.trim() && (porDia.length > 0 || especiais.length > 0) && (
@@ -104,7 +104,7 @@ const ColarHorariosModal = ({
                                     ))}
                                     {especiais.map((m, i) => (
                                         <TableRow key={`esp-${i}`}>
-                                            <TableCell>{m.nome || "Data especial"}</TableCell>
+                                            <TableCell>{m.tipoRecorrencia === TIPO_RECORRENCIA.DataEspecifica ? m.nome || "Data especial" : "Mensal"}</TableCell>
                                             <TableCell>{descrever(m)}</TableCell>
                                         </TableRow>
                                     ))}
@@ -146,7 +146,7 @@ const ColarHorariosModal = ({
                     />
                     {substituir && (
                         <Typography variant="caption" color="text.secondary" sx={{ mt: -1.5 }}>
-                            Missas mensais (dia fixo, 1ª sexta etc.) são mantidas.
+                            As missas mensais e de data específica já cadastradas são mantidas.
                         </Typography>
                     )}
                 </Box>
