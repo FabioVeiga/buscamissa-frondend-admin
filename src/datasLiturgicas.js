@@ -30,8 +30,10 @@ const somarDias = ({ ano, mes, dia }, n) => {
 };
 
 const FIXAS = [
+  { nome: "Véspera de Natal", mes: 12, dia: 24 },
   { nome: "Missa do Galo", mes: 12, dia: 24 },
   { nome: "Missa de Natal", mes: 12, dia: 25 },
+  { nome: "Véspera de Ano-Novo", mes: 12, dia: 31 },
   { nome: "Santa Maria, Mãe de Deus", mes: 1, dia: 1 },
   { nome: "Assunção de Nossa Senhora", mes: 8, dia: 15 },
   { nome: "Nossa Senhora Aparecida", mes: 10, dia: 12 },
