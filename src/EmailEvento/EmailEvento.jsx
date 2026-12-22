@@ -36,6 +36,7 @@ import PageContainer from "../Components/PageContainer";
 import StatusChip from "../Components/StatusChip";
 import EmptyState from "../Components/EmptyState";
 import LoadingState from "../Components/LoadingState";
+import TotalMissasChip from "../Components/TotalMissasChip";
 import RowActions from "../Components/RowActions";
 import Pagination from "../Components/Paginacao";
 import api from "../services/apiService";
@@ -366,6 +367,7 @@ const EmailEventoPage = () => {
                     )}
                     <TableCell>Igreja</TableCell>
                     <TableCell>Cidade/UF</TableCell>
+                    <TableCell>Missas</TableCell>
                     {modo === "SemContatoEmail" && (
                       <>
                         <TableCell>E-mail</TableCell>
@@ -397,7 +399,7 @@ const EmailEventoPage = () => {
                 <TableBody>
                   {igrejas.length === 0 ? (
                     <TableRow>
-                      <TableCell colSpan={6}>
+                      <TableCell colSpan={7}>
                         <EmptyState title="Nenhuma igreja encontrada." />
                       </TableCell>
                     </TableRow>
@@ -433,6 +435,7 @@ const EmailEventoPage = () => {
                             </Link>
                           </TableCell>
                           <TableCell>{[ig.cidade, ig.uf?.toUpperCase()].filter(Boolean).join(" / ") || "-"}</TableCell>
+                          <TableCell><TotalMissasChip total={ig.totalMissas} /></TableCell>
                           {modo === "SemContatoEmail" && (
                             <>
                               <TableCell>{ig.email || "-"}</TableCell>
@@ -500,7 +503,7 @@ const EmailEventoPage = () => {
                 </TableBody>
                 <TableFooter>
                   <TableRow>
-                    <TableCell colSpan={6} align="right">
+                    <TableCell colSpan={7} align="right">
                       {selecionados.length > 0
                         ? `${selecionados.length} selecionado(s) · Total: ${paginacao.totalItems}`
                         : `Total: ${paginacao.totalItems}`}
