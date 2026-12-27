@@ -669,7 +669,8 @@ const Indicadores = () => {
                   Visitantes únicos: pessoas distintas por dia (contagem anônima, sem cookie), somadas no período. Quem volta em outro dia conta de novo.
                 </Typography>
 
-                {serieTemporal.length > 0 && (
+                {/* Um dia só não forma linha: o gráfico aparece apenas em intervalos. */}
+                {serieTemporal.length > 1 && (
                   <ChartCard title="Evolução diária" subtitle="Visualizações, visitantes únicos, favoritos e compartilhamentos por dia">
                     <LineChart
                       dataset={serieTemporal}
