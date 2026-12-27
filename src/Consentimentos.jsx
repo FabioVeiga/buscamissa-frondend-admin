@@ -9,6 +9,7 @@ import BlockIcon from "@mui/icons-material/Block";
 import Menu from "./Components/Menu";
 import PageHeader from "./Components/PageHeader";
 import PageContainer from "./Components/PageContainer";
+import SeletorPeriodo from "./Components/SeletorPeriodo";
 import DataTable from "./Components/DataTable";
 import StatusChip from "./Components/StatusChip";
 import KpiCard from "./Components/dashboard/KpiCard";
@@ -135,24 +136,14 @@ const ConsentimentosPage = () => {
                 ))}
               </TextField>
             </Grid>
-            <Grid size={{ xs: 6, md: 2 }}>
-              <TextField
-                fullWidth
-                type="date"
-                label="De"
-                value={filtros.dataInicial}
-                onChange={(e) => setFiltros((f) => ({ ...f, dataInicial: e.target.value }))}
-                slotProps={{ inputLabel: { shrink: true } }}
-              />
-            </Grid>
-            <Grid size={{ xs: 6, md: 2 }}>
-              <TextField
-                fullWidth
-                type="date"
-                label="Até"
-                value={filtros.dataFinal}
-                onChange={(e) => setFiltros((f) => ({ ...f, dataFinal: e.target.value }))}
-                slotProps={{ inputLabel: { shrink: true } }}
+            <Grid size={{ xs: 12, sm: 6, md: 3.5 }}>
+              <SeletorPeriodo
+                campo
+                limpavel
+                vazio="Qualquer data"
+                inicio={filtros.dataInicial}
+                fim={filtros.dataFinal}
+                onChange={(dataInicial, dataFinal) => setFiltros((f) => ({ ...f, dataInicial, dataFinal }))}
               />
             </Grid>
             <Grid size={{ xs: 12, md: 3.5 }}>
@@ -165,7 +156,7 @@ const ConsentimentosPage = () => {
                 onKeyDown={(e) => e.key === "Enter" && pesquisar()}
               />
             </Grid>
-            <Grid size={{ xs: 12, md: 2 }}>
+            <Grid size={{ xs: 12, md: 2.5 }}>
               <Box sx={{ display: "flex", gap: 1 }}>
                 <Button variant="contained" startIcon={<SearchIcon />} onClick={pesquisar}>
                   Pesquisar

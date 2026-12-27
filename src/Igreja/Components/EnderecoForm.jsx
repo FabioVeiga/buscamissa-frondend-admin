@@ -286,18 +286,6 @@ const EnderecoForm = ({
                 </Grid>
 
                 <Grid size={{ xs: 12 }}>
-                    <MapaCoordenada
-                        latitude={endereco?.latitude}
-                        longitude={endereco?.longitude}
-                        localidade={endereco?.localidade}
-                        uf={endereco?.uf}
-                        onChange={(latitude, longitude) =>
-                            setEndereco((prev) => ({ ...prev, latitude, longitude }))
-                        }
-                    />
-                </Grid>
-
-                <Grid size={{ xs: 12 }}>
                     <TextField
                         label="Apoio"
                         value={apoio}
@@ -307,6 +295,18 @@ const EnderecoForm = ({
                         rows={3}
                         placeholder="Anotações temporárias de apoio (não salvo)..."
                         helperText="Este campo não é salvo."
+                    />
+                </Grid>
+
+                <Grid size={{ xs: 12 }}>
+                    <MapaCoordenada
+                        latitude={endereco?.latitude}
+                        longitude={endereco?.longitude}
+                        localidade={endereco?.localidade}
+                        uf={endereco?.uf}
+                        onChange={(latitude, longitude) =>
+                            setEndereco((prev) => ({ ...prev, latitude, longitude }))
+                        }
                     />
                 </Grid>
             </Grid>

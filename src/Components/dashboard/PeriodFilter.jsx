@@ -1,19 +1,19 @@
 /* eslint-disable react/prop-types */
-import { Box, Button, Chip, CircularProgress, Paper, Stack, TextField, Tooltip, Typography } from '@mui/material';
+import { Button, Chip, CircularProgress, Paper, Stack, Tooltip, Typography } from '@mui/material';
 import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import SearchIcon from '@mui/icons-material/Search';
 import ClearIcon from '@mui/icons-material/Clear';
 import RefreshIcon from '@mui/icons-material/Refresh';
+import SeletorPeriodo from '../SeletorPeriodo';
 
 /**
- * Filtro de período: intervalo De/Até, atalhos e ações (pesquisar, limpar, atualizar).
+ * Filtro de período: intervalo em um calendário só, atalhos e ações (pesquisar, limpar, atualizar).
  * presets: [{ key, label, onSelect }]; activeKey destaca o atalho equivalente ao filtro atual.
  */
 export default function PeriodFilter({
   dataInicial,
   dataFinal,
-  onChangeInicial,
-  onChangeFinal,
+  onChangePeriodo,
   presets = [],
   activeKey,
   onSearch,
@@ -35,34 +35,7 @@ export default function PeriodFilter({
           <Typography variant="subtitle2" fontWeight={700}>Período</Typography>
         </Stack>
 
-        <Stack
-          direction="row"
-          alignItems="center"
-          spacing={1}
-          sx={{ bgcolor: 'action.hover', borderRadius: 2, px: 1.25, py: 0.5, flexWrap: 'wrap', rowGap: 0.5 }}
-        >
-          <TextField
-            variant="standard"
-            label="De"
-            type="date"
-            size="small"
-            value={dataInicial}
-            onChange={(e) => onChangeInicial(e.target.value)}
-            slotProps={{ inputLabel: { shrink: true } }}
-            sx={{ width: 150 }}
-          />
-          <Box sx={{ width: 14, height: 1.5, bgcolor: 'text.disabled', flexShrink: 0, mt: 1.5 }} />
-          <TextField
-            variant="standard"
-            label="Até"
-            type="date"
-            size="small"
-            value={dataFinal}
-            onChange={(e) => onChangeFinal(e.target.value)}
-            slotProps={{ inputLabel: { shrink: true } }}
-            sx={{ width: 150 }}
-          />
-        </Stack>
+        <SeletorPeriodo inicio={dataInicial} fim={dataFinal} onChange={onChangePeriodo} />
 
         <Stack direction="row" spacing={0.75} flexWrap="wrap" useFlexGap>
           {presets.map((p) => (

@@ -7,7 +7,6 @@ import {
   Typography,
   Button,
   Stack,
-  CircularProgress,
   Table,
   TableBody,
   TableCell,
@@ -31,6 +30,7 @@ import { buscarIgrejaCompletaPorId, normalizarIgrejaParaEdicao } from "../servic
 import api from "../services/apiService";
 import { formatarErroApi, removerMissasDuplicadas } from "../utils";
 import ColarHorariosModal from "./Components/ColarHorariosModal";
+import LoadingState from "../Components/LoadingState";
 
 // Modal de detalhes da igreja, reutilizável em qualquer tela que só tenha o
 // Id da igreja à mão (Igrejas, Divulgação, Indicadores, Aprovações...).
@@ -116,9 +116,7 @@ const IgrejaDetalheModal = ({ open, handleClose, igrejaId }) => {
         }}
       >
         {loading ? (
-          <Box display="flex" justifyContent="center" py={4}>
-            <CircularProgress />
-          </Box>
+          <LoadingState tipo="texto" linhas={8} />
         ) : erro ? (
           <Typography color="error">{erro}</Typography>
         ) : (

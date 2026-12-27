@@ -19,6 +19,7 @@
     "axios": "^1.7.9",
     "leaflet": "^1.9.4",
     "react": "^19.0.0",
+    "react-day-picker": "^10.0.3",
     "react-dom": "^19.0.0",
     "react-router": "^6.30.0",
     "react-router-dom": "^6.30.0"

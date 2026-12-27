@@ -1,19 +1,14 @@
 /* eslint-disable react/prop-types */
-import { CircularProgress, Box } from "@mui/material";
+import { Box } from "@mui/material";
+import LoadingState from "./Components/LoadingState";
 import { Navigate } from "react-router-dom";
 
 const PrivateRoute = ({ children, isAuthenticated, loading }) => {
   if (loading) {
     return (
-        <Box
-            sx={{
-              minHeight: "100vh",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-            }}
-        >
-          <CircularProgress />
+        <Box sx={{ p: 3 }}>
+          <LoadingState tipo="cartoes" />
+          <LoadingState tipo="tabela" />
         </Box>
     );
   }

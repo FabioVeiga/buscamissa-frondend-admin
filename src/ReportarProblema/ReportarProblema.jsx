@@ -114,7 +114,7 @@ const ReportarProblemaPage = () => {
           <Typography variant="h6" sx={{ mb: 2 }}>Problemas Reportados</Typography>
 
           {isLoading ? (
-            <LoadingState />
+            <LoadingState tipo="tabela" colunas={7} />
           ) : (
             <>
               <Table size="small">

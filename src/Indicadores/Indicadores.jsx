@@ -348,6 +348,27 @@ const RankingRegiaoTable = ({ titulo, descricao, itens, renderLocal }) => {
   );
 };
 
+// Mesmo desenho da aba "Visão geral", com os rótulos já visíveis.
+const IndicadoresSkeleton = ({ comGrafico }) => (
+  <>
+    <LoadingState tipo="cartoes" linhas={1} label="Carregando indicadores..." />
+    <Grid container spacing={2}>
+      {[
+        ["Visualizações", VisibilityIcon, "#3b82f6"],
+        ["Visitantes únicos", PeopleAltIcon, "#f59e0b"],
+        ["Favoritos", FavoriteIcon, "#ec4899"],
+        ["Compartilhamentos", ShareIcon, "#8b5cf6"],
+        ["Visualizações da Home", HomeIcon, "#10b981"],
+      ].map(([label, icon, color]) => (
+        <Grid size={{ xs: 12, sm: 6, md: "grow" }} key={label}>
+          <KpiCard label={label} icon={icon} color={color} loading />
+        </Grid>
+      ))}
+    </Grid>
+    {comGrafico && <ChartCard title="Evolução diária" loading />}
+  </>
+);
+
 const Indicadores = () => {
   const [loading, setLoading] = useState(true);
   const [erro, setErro] = useState("");
@@ -406,10 +427,68 @@ const Indicadores = () => {
   const [abaAtiva, setAbaAtiva] = useState(searchParams.get("aba") === "anuncios" ? "anuncios" : "geral");
   const [buscaPagina, setBuscaPagina] = useState("");
 
+  // Realça o atalho de período que corresponde ao filtro atual (comparando as
+  // datas geradas, não instâncias) — dá feedback visual de qual preset está ativo.
+  const atalhoAtivo = [
+    { chave: "hoje", gerar: periodoHoje },
+    { chave: "ontem", gerar: periodoOntem },
+    { chave: "mes", gerar: periodoMesCorrente },
+    { chave: "ano", gerar: periodoAnoCorrente },
+  ].find((a) => {
+    const p = a.gerar();
+    return p.dataInicial === filtros.dataInicial && p.dataFinal === filtros.dataFinal;
+  })?.chave;
+
+  // Período e abas continuam na tela enquanto os dados carregam.
+  const cabecalho = (
+      <>
+        <PeriodFilter
+          sticky
+          dataInicial={filtros.dataInicial}
+          dataFinal={filtros.dataFinal}
+          onChangePeriodo={(dataInicial, dataFinal) => setFiltros({ dataInicial, dataFinal })}
+          activeKey={atalhoAtivo}
+          presets={[
+            { key: "hoje", label: "Hoje", onSelect: handleAtalhoPeriodo(periodoHoje) },
+            { key: "ontem", label: "Ontem", onSelect: handleAtalhoPeriodo(periodoOntem) },
+            { key: "mes", label: "Mês corrente", onSelect: handleAtalhoPeriodo(periodoMesCorrente) },
+            { key: "ano", label: "Ano corrente", onSelect: handleAtalhoPeriodo(periodoAnoCorrente) },
+          ]}
+          onSearch={handlePesquisar}
+          onClear={handleLimpar}
+          onRefresh={() => carregar(filtros)}
+          loading={loading}
+        />
+
+        <Tabs
+          value={abaAtiva}
+          onChange={(e, valor) => setAbaAtiva(valor)}
+          variant="scrollable"
+          scrollButtons="auto"
+          allowScrollButtonsMobile
+        >
+          <Tab value="geral" label="Visão geral" />
+          <Tab value="paginas" label="Páginas do site" />
+          <Tab value="igrejas" label="Igrejas" />
+          <Tab value="regioes" label="Estados e Cidades" />
+          <Tab value="anuncios" label="Anúncios" />
+        </Tabs>
+      </>
+  );
+
   if (loading) {
     return (
       <Menu>
-        <LoadingState label="Carregando indicadores..." />
+        <Stack spacing={2}>
+          {cabecalho}
+          {abaAtiva === "geral" ? (
+            <IndicadoresSkeleton comGrafico={!filtros.dataInicial || filtros.dataInicial !== filtros.dataFinal} />
+          ) : (
+            <Paper sx={{ p: 2, borderRadius: 2 }}>
+              <LoadingState tipo="tabela" linhas={TOP_N} colunas={3} label="Carregando indicadores..." />
+            </Paper>
+          )}
+        </Stack>
       </Menu>
     );
   }
@@ -417,7 +496,10 @@ const Indicadores = () => {
   if (erro || !dados) {
     return (
       <Menu>
-        <ErrorSpan errorMessage={erro || "Sem dados."} severity="error" />
+        <Stack spacing={2}>
+          {cabecalho}
+          <ErrorSpan errorMessage={erro || "Sem dados."} severity="error" />
+        </Stack>
       </Menu>
     );
   }
@@ -485,53 +567,10 @@ const Indicadores = () => {
     !(rankings.maisCompartilhadas || []).length &&
     !(rankings.maisRotasAbertas || []).length;
 
-  // Realça o atalho de período que corresponde ao filtro atual (comparando as
-  // datas geradas, não instâncias) — dá feedback visual de qual preset está ativo.
-  const atalhoAtivo = [
-    { chave: "hoje", gerar: periodoHoje },
-    { chave: "ontem", gerar: periodoOntem },
-    { chave: "mes", gerar: periodoMesCorrente },
-    { chave: "ano", gerar: periodoAnoCorrente },
-  ].find((a) => {
-    const p = a.gerar();
-    return p.dataInicial === filtros.dataInicial && p.dataFinal === filtros.dataFinal;
-  })?.chave;
-
   return (
     <Menu>
       <Stack spacing={2}>
-        <PeriodFilter
-          sticky
-          dataInicial={filtros.dataInicial}
-          dataFinal={filtros.dataFinal}
-          onChangeInicial={(v) => setFiltros((f) => ({ ...f, dataInicial: v }))}
-          onChangeFinal={(v) => setFiltros((f) => ({ ...f, dataFinal: v }))}
-          activeKey={atalhoAtivo}
-          presets={[
-            { key: "hoje", label: "Hoje", onSelect: handleAtalhoPeriodo(periodoHoje) },
-            { key: "ontem", label: "Ontem", onSelect: handleAtalhoPeriodo(periodoOntem) },
-            { key: "mes", label: "Mês corrente", onSelect: handleAtalhoPeriodo(periodoMesCorrente) },
-            { key: "ano", label: "Ano corrente", onSelect: handleAtalhoPeriodo(periodoAnoCorrente) },
-          ]}
-          onSearch={handlePesquisar}
-          onClear={handleLimpar}
-          onRefresh={() => carregar(filtros)}
-          loading={loading}
-        />
-
-        <Tabs
-          value={abaAtiva}
-          onChange={(e, valor) => setAbaAtiva(valor)}
-          variant="scrollable"
-          scrollButtons="auto"
-          allowScrollButtonsMobile
-        >
-          <Tab value="geral" label="Visão geral" />
-          <Tab value="paginas" label="Páginas do site" />
-          <Tab value="igrejas" label="Igrejas" />
-          <Tab value="regioes" label="Estados e Cidades" />
-          <Tab value="anuncios" label="Anúncios" />
-        </Tabs>
+        {cabecalho}
 
         <Box>
           <Typography variant="body2" color="text.secondary">
@@ -669,7 +708,8 @@ const Indicadores = () => {
                   Visitantes únicos: pessoas distintas por dia (contagem anônima, sem cookie), somadas no período. Quem volta em outro dia conta de novo.
                 </Typography>
 
-                {serieTemporal.length > 0 && (
+                {/* Um dia só não forma linha: o gráfico aparece apenas em intervalos. */}
+                {serieTemporal.length > 1 && (
                   <ChartCard title="Evolução diária" subtitle="Visualizações, visitantes únicos, favoritos e compartilhamentos por dia">
                     <LineChart
                       dataset={serieTemporal}

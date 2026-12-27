@@ -65,7 +65,7 @@ const EditarMissasModal = ({ igreja, onClose, onSalvo }) => {
       <DialogTitle>{igreja.nome}</DialogTitle>
       <DialogContent>
         {missas && <MissaForm missas={missas} setMissas={alterarMissas} onError={setErro} />}
-        {!missas && !erro && <LoadingState />}
+        {!missas && !erro && <LoadingState tipo="formulario" />}
       </DialogContent>
       {erro && <Alert severity="error" sx={{ mx: 3, mt: 1 }}>{erro}</Alert>}
       {missas?.length === 0 && (
