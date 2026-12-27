@@ -13,7 +13,7 @@ const CARDS = [
 const DashboardDivulgacao = ({ dados, loading, modoAtivo, onCardClick }) => {
   if (loading) {
     return (
-      <LoadingState sx={{ py: 3 }} />
+      <LoadingState tipo="cartoes" linhas={CARDS.length} />
     );
   }
 

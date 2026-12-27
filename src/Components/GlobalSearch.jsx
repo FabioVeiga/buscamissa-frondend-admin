@@ -171,7 +171,7 @@ const GlobalSearch = ({ open, onClose }) => {
         })}
 
         {termo.trim().length >= 2 && <ListSubheader sx={{ lineHeight: 2.2 }}>Igrejas</ListSubheader>}
-        {buscando && igrejas.length === 0 && <LoadingState sx={{ py: 2 }} label="Buscando igrejas..." />}
+        {buscando && igrejas.length === 0 && <LoadingState linhas={3} sx={{ px: 2 }} label="Buscando igrejas..." />}
         {!buscando && termo.trim().length >= 2 && igrejas.length === 0 && (
           <Typography variant="body2" color="text.secondary" sx={{ px: 2, py: 1.5 }}>
             Nenhuma igreja encontrada.

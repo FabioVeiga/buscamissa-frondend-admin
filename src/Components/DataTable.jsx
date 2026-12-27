@@ -13,7 +13,7 @@ import {
   Typography,
 } from '@mui/material';
 import EmptyState from './EmptyState';
-import LoadingState from './LoadingState';
+import { SkeletonLinhas } from './LoadingState';
 
 const comparar = (a, b) => {
   if (a === b) return 0;
@@ -70,72 +70,68 @@ export default function DataTable({
 
   return (
     <TableContainer component={Paper} sx={{ overflow: 'auto' }}>
-      {loading ? (
-        <LoadingState />
-      ) : (
-        <>
-          <Table sx={{ minWidth }}>
-            <TableHead>
-              <TableRow>
+      <Table sx={{ minWidth }} aria-busy={loading}>
+        <TableHead>
+          <TableRow>
+            {columns.map((c) => (
+              <TableCell key={c.key} align={c.align} sx={c.sx} sortDirection={orderBy === c.key ? order : false}>
+                {c.sortable ? (
+                  <TableSortLabel
+                    active={orderBy === c.key}
+                    direction={orderBy === c.key ? order : 'asc'}
+                    onClick={() => handleSort(c.key)}
+                  >
+                    {c.header}
+                  </TableSortLabel>
+                ) : (
+                  c.header
+                )}
+              </TableCell>
+            ))}
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {loading ? (
+            <SkeletonLinhas colunas={columns.length} />
+          ) : visiveis.length > 0 ? (
+            visiveis.map((row, index) => (
+              <TableRow key={getRowKey(row, index)} hover sx={rowSx?.(row)}>
                 {columns.map((c) => (
-                  <TableCell key={c.key} align={c.align} sx={c.sx} sortDirection={orderBy === c.key ? order : false}>
-                    {c.sortable ? (
-                      <TableSortLabel
-                        active={orderBy === c.key}
-                        direction={orderBy === c.key ? order : 'asc'}
-                        onClick={() => handleSort(c.key)}
-                      >
-                        {c.header}
-                      </TableSortLabel>
-                    ) : (
-                      c.header
-                    )}
+                  <TableCell key={c.key} align={c.align} sx={c.sx}>
+                    {c.render ? c.render(row, index) : row[c.key]}
                   </TableCell>
                 ))}
               </TableRow>
-            </TableHead>
-            <TableBody>
-              {visiveis.length > 0 ? (
-                visiveis.map((row, index) => (
-                  <TableRow key={getRowKey(row, index)} hover sx={rowSx?.(row)}>
-                    {columns.map((c) => (
-                      <TableCell key={c.key} align={c.align} sx={c.sx}>
-                        {c.render ? c.render(row, index) : row[c.key]}
-                      </TableCell>
-                    ))}
-                  </TableRow>
-                ))
-              ) : (
-                <TableRow>
-                  <TableCell colSpan={columns.length}>
-                    <EmptyState title={emptyTitle} description={emptyDescription} />
-                  </TableCell>
-                </TableRow>
-              )}
-            </TableBody>
-          </Table>
-          {pageSize && ordenadas.length > rowsPerPage && (
-            <TablePagination
-              component="div"
-              count={ordenadas.length}
-              page={page}
-              onPageChange={(_, p) => setPage(p)}
-              rowsPerPage={rowsPerPage}
-              onRowsPerPageChange={(e) => {
-                setRowsPerPage(Number(e.target.value));
-                setPage(0);
-              }}
-              rowsPerPageOptions={[10, 25, 50, 100]}
-              labelRowsPerPage="Linhas por página"
-              labelDisplayedRows={({ from, to, count }) => `${from}–${to} de ${count}`}
-            />
+            ))
+          ) : (
+            <TableRow>
+              <TableCell colSpan={columns.length}>
+                <EmptyState title={emptyTitle} description={emptyDescription} />
+              </TableCell>
+            </TableRow>
           )}
-          {footer && (
-            <Typography variant="body2" color="text.secondary" sx={{ px: 2, py: 1.5, textAlign: 'right' }}>
-              {footer}
-            </Typography>
-          )}
-        </>
+        </TableBody>
+      </Table>
+      {!loading && pageSize && ordenadas.length > rowsPerPage && (
+        <TablePagination
+          component="div"
+          count={ordenadas.length}
+          page={page}
+          onPageChange={(_, p) => setPage(p)}
+          rowsPerPage={rowsPerPage}
+          onRowsPerPageChange={(e) => {
+            setRowsPerPage(Number(e.target.value));
+            setPage(0);
+          }}
+          rowsPerPageOptions={[10, 25, 50, 100]}
+          labelRowsPerPage="Linhas por página"
+          labelDisplayedRows={({ from, to, count }) => `${from}–${to} de ${count}`}
+        />
+      )}
+      {!loading && footer && (
+        <Typography variant="body2" color="text.secondary" sx={{ px: 2, py: 1.5, textAlign: 'right' }}>
+          {footer}
+        </Typography>
       )}
     </TableContainer>
   );

@@ -471,7 +471,7 @@ const UsuarioPage = () => {
         sx={{ p: 2, borderRadius: 2, overflow: "auto" }}
       >
         {isLoading ? (
-          <LoadingState />
+          <LoadingState tipo="tabela" colunas={6} />
         ) : !data?.items?.length ? (
           <EmptyState title="Nenhum usuário encontrado" />
         ) : isMobile ? (
@@ -699,7 +699,7 @@ const UsuarioPage = () => {
         </DialogTitle>
         <DialogContent>
           {igrejasLoading ? (
-            <LoadingState />
+            <LoadingState tipo="tabela" colunas={3} />
           ) : igrejasUsuario.length === 0 ? (
             <EmptyState title="Este usuário ainda não cadastrou nenhuma igreja." />
           ) : (

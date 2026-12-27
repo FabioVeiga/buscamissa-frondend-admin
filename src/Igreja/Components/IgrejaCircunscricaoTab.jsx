@@ -5,7 +5,6 @@ import {
   Box,
   Button,
   Chip,
-  CircularProgress,
   List,
   ListItem,
   ListItemText,
@@ -17,6 +16,7 @@ import {
 } from "@mui/material";
 import api from "../../services/apiService";
 import ErrorSpan from "../../ErrorSpan";
+import LoadingState from "../../Components/LoadingState";
 
 // Espelha Dtos/DioceseDtos.cs OrigemDioceseEfetiva do backend — serializado
 // como número (sem JsonStringEnumConverter), não como nome do enum.
@@ -133,11 +133,7 @@ const IgrejaCircunscricaoTab = ({ igrejaId }) => {
   };
 
   if (loading) {
-    return (
-      <Box display="flex" justifyContent="center" alignItems="center" sx={{ py: 4 }}>
-        <CircularProgress />
-      </Box>
-    );
+    return <LoadingState tipo="formulario" linhas={2} />;
   }
 
   const origemInfo = efetiva?.origem ? ORIGEM_LABEL[efetiva.origem] : null;

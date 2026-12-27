@@ -1,4 +1,5 @@
-import { Dialog, DialogTitle, DialogContent, DialogActions, Button, List, ListItemButton, ListItemText, Box, Typography, CircularProgress } from "@mui/material";
+import { Dialog, DialogTitle, DialogContent, DialogActions, Button, List, ListItemButton, ListItemText, Typography } from "@mui/material";
+import LoadingState from "./LoadingState";
 
 const CepReversoModal = ({
   open,
@@ -13,9 +14,7 @@ const CepReversoModal = ({
       <DialogTitle>Selecionar CEP</DialogTitle>
       <DialogContent>
         {loading ? (
-          <Box display="flex" justifyContent="center" py={3}>
-            <CircularProgress />
-          </Box>
+          <LoadingState />
         ) : error ? (
           <Typography color="error">{error}</Typography>
         ) : candidatos && candidatos.length > 0 ? (

@@ -15,6 +15,7 @@ import {
 } from "@mui/material";
 import DownloadIcon from "@mui/icons-material/Download";
 import api from "../services/apiService";
+import LoadingState from "../Components/LoadingState";
 
 const formatarData = (iso) => new Date(`${iso}T00:00`).toLocaleDateString("pt-BR");
 const formatarCtr = (v) => `${Number(v).toFixed(2).replace(".", ",")}%`;
@@ -54,7 +55,7 @@ const AnunciosRelatorio = ({ dataInicial, dataFinal }) => {
       .finally(() => setLoading(false));
   }, [dataInicial, dataFinal]);
 
-  if (loading) return <Typography variant="body2">Carregando anúncios...</Typography>;
+  if (loading) return <Paper sx={{ p: 2, borderRadius: 2 }}><LoadingState tipo="tabela" label="Carregando anúncios..." /></Paper>;
   if (erro) return <Alert severity="error">{erro}</Alert>;
 
   const cliques = dados?.cliquesAnuncie || [];

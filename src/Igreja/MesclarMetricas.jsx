@@ -116,7 +116,7 @@ const IgrejaPreviewCard = ({ titulo, id, igreja, loading, erro }) => {
       </Typography>
 
       {loading && (
-        <LoadingState label={`Buscando igreja #${id}...`} sx={{ py: 1, flexDirection: "row", justifyContent: "flex-start" }} />
+        <LoadingState label={`Buscando igreja #${id}...`} tipo="texto" linhas={2} />
       )}
 
       {!loading && erro && (

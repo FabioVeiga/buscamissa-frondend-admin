@@ -149,7 +149,9 @@ const FilaInstagram = () => {
             </Alert>
           )}
 
-          {carregando && <LoadingState />}
+          {carregando && (
+            <Paper sx={{ p: 2, borderRadius: 2 }}><LoadingState tipo="formulario" /></Paper>
+          )}
 
           {!carregando && fila && !atual && (
             <Paper sx={{ p: 2, borderRadius: 2 }}>

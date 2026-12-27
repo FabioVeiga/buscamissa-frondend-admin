@@ -52,7 +52,7 @@ const IgrejaMetricasTab = ({ igrejaId }) => {
 
   if (loading) {
     return (
-      <LoadingState />
+      <LoadingState tipo="cartoes" />
     );
   }
 

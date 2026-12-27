@@ -4,7 +4,6 @@ import {
   Autocomplete,
   Box,
   Button,
-  CircularProgress,
   FormControl,
   InputLabel,
   MenuItem,
@@ -15,6 +14,7 @@ import {
 } from "@mui/material";
 import api from "../../services/apiService";
 import ErrorSpan from "../../ErrorSpan";
+import LoadingState from "../../Components/LoadingState";
 import { TIPOS_IGREJA } from "../constants/tiposIgreja";
 
 const IgrejaHierarquiaTab = ({ igrejaId, uf }) => {
@@ -92,11 +92,7 @@ const IgrejaHierarquiaTab = ({ igrejaId, uf }) => {
   };
 
   if (loading) {
-    return (
-      <Box display="flex" justifyContent="center" alignItems="center" sx={{ py: 4 }}>
-        <CircularProgress />
-      </Box>
-    );
+    return <LoadingState tipo="formulario" linhas={2} />;
   }
 
   return (
