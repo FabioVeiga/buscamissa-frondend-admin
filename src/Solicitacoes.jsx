@@ -169,7 +169,7 @@ const SolicitacoesPage = () => {
         {/* Tabela */}
         <TableContainer component={Paper} sx={{ borderRadius: 2, boxShadow: 2 }}>
           {isLoading ? (
-            <LoadingState />
+            <LoadingState tipo="tabela" colunas={8} />
           ) : (
             <Table>
               <TableHead>

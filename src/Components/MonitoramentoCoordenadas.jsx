@@ -2,13 +2,14 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-  Accordion, AccordionDetails, AccordionSummary, Button, Chip, CircularProgress, Stack, Table, TableBody, TableCell,
+  Accordion, AccordionDetails, AccordionSummary, Button, Chip, Stack, Table, TableBody, TableCell,
   TableHead, TableRow, Typography,
 } from "@mui/material";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import api from "../services/apiService";
 import { buscarIgrejaCompletaPorId, normalizarIgrejaParaEdicao } from "../services/igrejaHelpers";
 import { useNotificar } from "../Context/NotificationContext";
+import LoadingState from "./LoadingState";
 
 /**
  * Monitoramento semanal das coordenadas (PR 13): reportes "Localização no mapa" dos usuários,
@@ -88,7 +89,7 @@ const MonitoramentoCoordenadas = () => {
         )}
       </AccordionSummary>
       <AccordionDetails>
-        {carregando && <CircularProgress size={24} />}
+        {carregando && <LoadingState tipo="texto" />}
         {dados && (
           <>
             <Typography variant="body2">

@@ -391,7 +391,7 @@ const Aprovacoes = () => {
 
         {isLoading ? (
           <Paper sx={{ p: 2, borderRadius: 2 }}>
-            <LoadingState />
+            <LoadingState tipo="tabela" colunas={7} />
           </Paper>
         ) : isMobile ? (
           <Paper sx={{ p: 2, borderRadius: 2 }}>
@@ -495,7 +495,7 @@ const Aprovacoes = () => {
         <DialogTitle>Detalhe da solicitação</DialogTitle>
         <DialogContent>
           {detalheLoading || !detalhe ? (
-            <Box display="flex" justifyContent="center" py={4}><CircularProgress /></Box>
+            <LoadingState tipo="texto" linhas={8} />
           ) : (
             <>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>

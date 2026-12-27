@@ -2,13 +2,13 @@
 import { useEffect, useState } from "react";
 import {
   Box,
-  CircularProgress,
   Divider,
   Paper,
   Stack,
   Typography,
 } from "@mui/material";
 import api from "../../services/apiService";
+import LoadingState from "../../Components/LoadingState";
 
 // CanalContatoEnum: Email=1, Instagram=2, Facebook=3
 // TipoEmailEventoIgrejaEnum: Criacao=1, Alteracao=2, Notificacao=3, Validacao=4, Outro=99
@@ -53,9 +53,7 @@ const IgrejaContatosHistorico = ({ igrejaId, onLoad }) => {
       </Typography>
 
       {loading && (
-        <Box display="flex" justifyContent="center" py={2}>
-          <CircularProgress size={20} />
-        </Box>
+        <LoadingState linhas={3} />
       )}
 
       {!loading && contatos.length === 0 && (

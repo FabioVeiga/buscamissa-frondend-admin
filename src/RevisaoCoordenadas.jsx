@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import {
-  Box, Button, Chip, CircularProgress, FormControl, InputLabel, MenuItem, Paper, Select, Stack, Table, TableBody,
+  Box, Button, Chip, FormControl, InputLabel, MenuItem, Paper, Select, Stack, Table, TableBody,
   TableCell, TableHead, TableRow, TextField, Typography,
 } from "@mui/material";
 import Menu from "./Components/Menu";
@@ -12,10 +12,11 @@ import PageContainer from "./Components/PageContainer";
 import Paginacao from "./Components/Paginacao";
 import { useNotificar } from "./Context/NotificationContext";
 import api from "./services/apiService";
-import { adicionarCamadasBase } from "./utils/mapaBase";
+import { adicionarCamadasBase, criarMapa } from "./utils/mapaBase";
 import { construirLinkIgreja } from "./services/mensagemDivulgacao";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import MonitoramentoCoordenadas from "./Components/MonitoramentoCoordenadas";
+import LoadingState from "./Components/LoadingState";
 
 // Página pública da igreja (para conferir o mapa e os links "Como chegar" depois de aprovar).
 const linkPublico = (i) =>
@@ -40,7 +41,7 @@ const MapaRevisao = ({ detalhe, ponto, onMover }) => {
   const arrastavelRef = useRef(null);
 
   useEffect(() => {
-    const mapa = L.map(elRef.current, { zoomControl: true });
+    const mapa = criarMapa(elRef.current);
     adicionarCamadasBase(mapa);
     camadaRef.current = L.layerGroup().addTo(mapa);
     mapaRef.current = mapa;
@@ -115,7 +116,7 @@ const RevisaoCoordenadasPage = () => {
   const [filtros, setFiltros] = useState({ classe: "", revisao: "pendente", municipio: "" });
   const [pagina, setPagina] = useState(1);
   const [dados, setDados] = useState(null);
-  const [carregando, setCarregando] = useState(false);
+  const [carregando, setCarregando] = useState(true); // já começa buscando as execuções
   const [selecionada, setSelecionada] = useState(null);
   const [detalhe, setDetalhe] = useState(null);
   const [ponto, setPonto] = useState(null);
@@ -127,8 +128,12 @@ const RevisaoCoordenadasPage = () => {
         const lista = r.data?.data || [];
         setExecucoes(lista);
         if (lista.length) setExecucao(lista[0].codigo);
+        else setCarregando(false);
       })
-      .catch(() => notificar.erro("Não foi possível carregar as execuções."));
+      .catch(() => {
+        setCarregando(false);
+        notificar.erro("Não foi possível carregar as execuções.");
+      });
   }, [notificar]);
 
   const carregar = () => {
@@ -224,7 +229,7 @@ const RevisaoCoordenadasPage = () => {
         <Stack direction={{ xs: "column", lg: "row" }} spacing={2} alignItems="flex-start">
           <Paper variant="outlined" sx={{ flex: 1, minWidth: 0, width: "100%", overflowX: "auto" }}>
             {carregando ? (
-              <Box sx={{ p: 4, textAlign: "center" }}><CircularProgress size={28} /></Box>
+              <LoadingState tipo="tabela" />
             ) : (
               <Table size="small">
                 <TableHead>
@@ -283,7 +288,7 @@ const RevisaoCoordenadasPage = () => {
 
           <Paper variant="outlined" sx={{ flex: 1, minWidth: 0, width: "100%", p: 2 }}>
             {!selecionada && <Typography color="text.secondary">Selecione uma igreja na lista.</Typography>}
-            {selecionada && !detalhe && <CircularProgress size={24} />}
+            {selecionada && !detalhe && <LoadingState tipo="texto" />}
             {detalhe && (
               <Stack spacing={1.5}>
                 <Box>

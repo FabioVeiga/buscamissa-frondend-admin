@@ -4,7 +4,7 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import { Box, Button, Stack, Typography } from "@mui/material";
 import api from "../../services/apiService";
-import { adicionarCamadasBase, iconeMarcador } from "../../utils/mapaBase";
+import { adicionarCamadasBase, criarMapa, iconeMarcador } from "../../utils/mapaBase";
 
 const BRASIL = [[-33.8, -73.9], [5.3, -34.8]];
 const num = (v) => {
@@ -32,7 +32,7 @@ const MapaCoordenada = ({ latitude, longitude, localidade, uf, onChange }) => {
   const mover = (la, lo) => onChangeRef.current(Number(la.toFixed(7)), Number(lo.toFixed(7)));
 
   useEffect(() => {
-    const mapa = L.map(elRef.current);
+    const mapa = criarMapa(elRef.current);
     adicionarCamadasBase(mapa);
     mapa.fitBounds(BRASIL);
     mapa.on("click", (e) => mover(e.latlng.lat, e.latlng.lng));
@@ -81,7 +81,7 @@ const MapaCoordenada = ({ latitude, longitude, localidade, uf, onChange }) => {
 
   return (
     <Stack spacing={1}>
-      <Box ref={elRef} sx={{ height: 360, borderRadius: 1, border: 1, borderColor: "divider" }} />
+      <Box ref={elRef} sx={{ position: "relative", height: 280, borderRadius: 1, border: 1, borderColor: "divider" }} />
       <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
         <Typography variant="body2" color="text.secondary" sx={{ flex: 1 }}>
           {temPonto

@@ -348,7 +348,7 @@ const EmailEventoPage = () => {
           )}
 
           {isLoading ? (
-<LoadingState />
+            <LoadingState tipo="tabela" colunas={5} />
           ) : (
             <>
               <Table size="small">

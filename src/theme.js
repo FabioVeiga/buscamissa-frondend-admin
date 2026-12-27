@@ -60,6 +60,10 @@ export const buildTheme = (mode = 'light') => {
   },
   components: {
     MuiCssBaseline: { styleOverrides: { body: { colorScheme: mode } } },
+    MuiSkeleton: {
+      defaultProps: { animation: 'wave' },
+      styleOverrides: { root: { '@media (prefers-reduced-motion: reduce)': { '&::after': { animation: 'none' } } } },
+    },
     MuiTextField: { defaultProps: { size: 'small' } },
     MuiFormControl: { defaultProps: { size: 'small' } },
     MuiSelect: { defaultProps: { size: 'small' } },

@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import Menu from "./Components/Menu";
 import PageHeader from "./Components/PageHeader";
 import PageContainer from "./Components/PageContainer";
+import SeletorPeriodo from "./Components/SeletorPeriodo";
 import DataTable from "./Components/DataTable";
 import StatusChip from "./Components/StatusChip";
 import {
@@ -326,10 +327,14 @@ const CampanhasPage = () => {
               ))}
             </Box>
             <TextField label="Escopo" value="Nacional" disabled helperText="UF e regional serão habilitados em fase futura." />
-            <Stack direction="row" spacing={2}>
-              <TextField type="date" label="Início" value={form.dataInicio} onChange={alterar("dataInicio")} InputLabelProps={{ shrink: true }} fullWidth />
-              <TextField type="date" label="Fim" value={form.dataFim} onChange={alterar("dataFim")} InputLabelProps={{ shrink: true }} fullWidth />
-            </Stack>
+            <SeletorPeriodo
+              campo
+              label="Período da campanha"
+              vazio="Escolha as datas"
+              inicio={form.dataInicio}
+              fim={form.dataFim}
+              onChange={(dataInicio, dataFim) => setForm((f) => ({ ...f, dataInicio, dataFim }))}
+            />
             <Stack direction="row" spacing={1}>
               <Button size="small" onClick={() => setForm((f) => ({ ...f, ...mesInteiro(0) }))}>Mês atual inteiro</Button>
               <Button size="small" onClick={() => setForm((f) => ({ ...f, ...mesInteiro(1) }))}>Próximo mês inteiro</Button>
