@@ -446,8 +446,7 @@ const Indicadores = () => {
           sticky
           dataInicial={filtros.dataInicial}
           dataFinal={filtros.dataFinal}
-          onChangeInicial={(v) => setFiltros((f) => ({ ...f, dataInicial: v }))}
-          onChangeFinal={(v) => setFiltros((f) => ({ ...f, dataFinal: v }))}
+          onChangePeriodo={(dataInicial, dataFinal) => setFiltros({ dataInicial, dataFinal })}
           activeKey={atalhoAtivo}
           presets={[
             { key: "hoje", label: "Hoje", onSelect: handleAtalhoPeriodo(periodoHoje) },

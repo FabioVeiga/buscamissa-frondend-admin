@@ -43,6 +43,7 @@ import PageHeader from "./Components/PageHeader";
 import PageContainer from "./Components/PageContainer";
 import StatusChip from "./Components/StatusChip";
 import EmptyState from "./Components/EmptyState";
+import SeletorPeriodo from "./Components/SeletorPeriodo";
 import LoadingState from "./Components/LoadingState";
 import { buscarIgrejaCompletaPorId, normalizarIgrejaParaEdicao } from "./services/igrejaHelpers";
 
@@ -401,26 +402,15 @@ const UsuarioPage = () => {
               <MenuItem value="false">Não</MenuItem>
             </TextField>
           </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 2 }}>
-            <TextField
-              fullWidth
-              size="small"
-              type="date"
-              label="Criado a partir de"
-              slotProps={{ inputLabel: { shrink: true } }}
-              value={filtros.criacaoInicio}
-              onChange={handleFiltroChange("criacaoInicio")}
-            />
-          </Grid>
-          <Grid size={{ xs: 12, sm: 6, md: 2 }}>
-            <TextField
-              fullWidth
-              size="small"
-              type="date"
-              label="Criado até"
-              slotProps={{ inputLabel: { shrink: true } }}
-              value={filtros.criacaoFim}
-              onChange={handleFiltroChange("criacaoFim")}
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
+            <SeletorPeriodo
+              campo
+              limpavel
+              label="Criado entre"
+              vazio="Qualquer data"
+              inicio={filtros.criacaoInicio}
+              fim={filtros.criacaoFim}
+              onChange={(criacaoInicio, criacaoFim) => setFiltros((prev) => ({ ...prev, criacaoInicio, criacaoFim }))}
             />
           </Grid>
           <Grid size={{ xs: 12, sm: 6, md: 3 }}>
