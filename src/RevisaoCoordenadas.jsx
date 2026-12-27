@@ -12,7 +12,7 @@ import PageContainer from "./Components/PageContainer";
 import Paginacao from "./Components/Paginacao";
 import { useNotificar } from "./Context/NotificationContext";
 import api from "./services/apiService";
-import { adicionarCamadasBase } from "./utils/mapaBase";
+import { adicionarCamadasBase, criarMapa } from "./utils/mapaBase";
 import { construirLinkIgreja } from "./services/mensagemDivulgacao";
 import OpenInNewIcon from "@mui/icons-material/OpenInNew";
 import MonitoramentoCoordenadas from "./Components/MonitoramentoCoordenadas";
@@ -40,7 +40,7 @@ const MapaRevisao = ({ detalhe, ponto, onMover }) => {
   const arrastavelRef = useRef(null);
 
   useEffect(() => {
-    const mapa = L.map(elRef.current, { zoomControl: true });
+    const mapa = criarMapa(elRef.current);
     adicionarCamadasBase(mapa);
     camadaRef.current = L.layerGroup().addTo(mapa);
     mapaRef.current = mapa;
