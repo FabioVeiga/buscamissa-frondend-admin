@@ -30,6 +30,8 @@ const BASE = "/api/v1/admin/geo";
 const CORES = { legado: "#757575", cnefe: "#1565c0", osm: "#2e7d32", google: "#ef6c00" };
 const COR_CLASSE = { alta: "success", media: "info", baixa: "warning", sem_resultado: "default" };
 const ROTULO_CLASSE = { alta: "Alta", media: "Média", baixa: "Baixa", sem_resultado: "Sem resultado" };
+// "aplicado" é gravado em lote pelo comando geo aplicar.
+const ROTULO_REVISAO = { aprovado: "Aprovado", rejeitado: "Rejeitado", aplicado: "Aplicado" };
 
 const formatarDistancia = (d) =>
   d === null || d === undefined ? "—" : d < 1000 ? `${Math.round(d)} m` : `${(d / 1000).toFixed(1)} km`;
@@ -220,6 +222,7 @@ const RevisaoCoordenadasPage = () => {
               <MenuItem value="pendente">Pendentes</MenuItem>
               <MenuItem value="aprovado">Aprovadas</MenuItem>
               <MenuItem value="rejeitado">Rejeitadas</MenuItem>
+              <MenuItem value="aplicado">Aplicadas</MenuItem>
             </Select>
           </FormControl>
           <TextField size="small" label="Município" value={filtros.municipio} onChange={filtro("municipio")} />
@@ -260,7 +263,11 @@ const RevisaoCoordenadasPage = () => {
                       <TableCell>{i.localidade}/{i.uf}</TableCell>
                       <TableCell>
                         <Chip size="small" color={COR_CLASSE[i.classe] || "default"} label={ROTULO_CLASSE[i.classe] || i.classe} />
-                        {i.revisao !== "pendente" && <Chip size="small" variant="outlined" sx={{ ml: 0.5 }} label={i.revisao} />}
+                        {i.revisao !== "pendente" && (
+                          <Chip size="small" variant="outlined" sx={{ ml: 0.5 }}
+                            color={i.revisao === "aplicado" ? "info" : "default"}
+                            label={ROTULO_REVISAO[i.revisao] ?? i.revisao} />
+                        )}
                       </TableCell>
                       <TableCell align="right">
                         {i.latitudeAtual == null && i.latitudeProposta != null ? "sem atual" : formatarDistancia(i.distanciaMetros)}
